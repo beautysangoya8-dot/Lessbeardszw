@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Less Beards | Quality Products Built To Last</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header>
+  <img id="logo" alt="Less Beards logo" style="display:none">
+  <h1 id="companyName">Less Beards</h1>
+  <p id="slogan">Quality Products Built To Last</p>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button id="authBtn">Sign In</button>
+    <button id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+  </nav>
+  <p id="userInfo"></p>
+</header>
+
+<section id="auth" style="display:none">
+  <h2>Sign In / Sign Up</h2>
+  <input id="fullName" placeholder="Full name (sign up only)">
+  <input id="phone" placeholder="Phone e.g. 0773 055 439">
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button id="signUpBtn">Sign Up as Buyer</button>
+  <button id="signInBtn">Sign In</button>
+  <button id="signOutBtn" style="display:none">Sign Out</button>
+  <p id="authMsg"></p>
+</section>
+
+<section id="seller" style="display:none">
+  <h2>Seller Dashboard</h2>
+  <input id="pName" placeholder="Product name">
+  <textarea id="pDesc" placeholder="Description"></textarea>
+  <input id="pUsd" type="number" placeholder="Price USD">
+  <input id="pZig" type="number" placeholder="Price ZiG">
+  <select id="pCategory"></select>
+  <input id="pImage" type="file" accept="image/*">
+  <button id="addProductBtn">Add Product</button>
+  <h3>Orders</h3>
+  <div id="orders"></div>
+</section>
+
+<main id="shop">
+  <h2>Shop</h2>
+  <div id="categories"></div>
+  <div id="products"></div>
+</main>
+
+<section id="cart" style="display:none">
+  <h2>Cart</h2>
+  <div id="cartItems"></div>
+  <select id="currency">
+    <option value="USD">Pay USD</option>
+    <option value="ZiG">Pay ZiG</option>
+  </select>
+  <select id="deliveryType">
+    <option value="pickup">Pickup</option>
+    <option value="delivery">Delivery in Bulawayo</option>
+  </select>
+  <input id="deliveryAddress" placeholder="Delivery address in Bulawayo">
+  <button id="checkoutBtn">Checkout with Paynow EcoCash</button>
+  <p id="checkoutMsg"></p>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>Gates, burglar bars, carports, trailers, furniture and repairs in Bulawayo. Open 24/7.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>WhatsApp: <a href="https://wa.me/263773055439">0773 055 439</a></p>
+  <p>Email: lessbeardszw@gmail.com</p>
+  <p><a href="https://www.instagram.com/lessbeardszw">Instagram</a> |
+  <a href="https://www.facebook.com/josphat.siziba.1/">Facebook</a></p>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
