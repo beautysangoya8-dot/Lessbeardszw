@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://voqdfzuhxjaosioffrhd.supabase.co";
-const SUPABASE_ANON_KEY = "PASTE_ANON_KEY_HERE";
+const SUPABASE_ANON_KEY = "sb_publishable_JMo9TWR6IZdvfdEvRREM2A_6ogJ8E98";
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let user = null, profile = null, products = [], cart = [];
@@ -98,4 +98,19 @@ $("checkoutBtn").onclick = async () => {
   const total = cart.reduce((a,i)=>a + i.qty*(currency==="USD"?i.price_usd:i.price_zig),0);
   const { data: order, error } = await db.from("orders").insert({
     buyer_id:user.id, customer_name:profile?.full_name||user.email, phone:profile?.phone||"",
-    email:user.email, delivery
+    email:user.email, delivery_type:$("deliveryType").value,
+    delivery_address:$("deliveryAddress").value, currency, total, status:"pending"
+  }).select().single();
+  if (error) return $("checkoutMsg").textContent = error.message;
+  await db.from("order_items").insert(cart.map(i=>({
+    order_id:order.id, product_id:i.id, product_name:i.name, quantity:i.qty,
+    price: currency==="USD"?i.price_usd:i.price_zig
+  })));
+  $("checkoutMsg").textContent = "Order saved. Paynow EcoCash will be connected in Phase 4.";
+  cart = []; renderCart();
+};
+
+db.auth.getSession().then(async ({data})=>{
+  if (data.session) { user = data.session.user; await loadProfile(); }
+});
+loadShop(); renderCart();
